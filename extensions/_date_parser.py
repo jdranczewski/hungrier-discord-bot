@@ -59,7 +59,8 @@ class Ranger:
 
 months = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"]
 sub_months = [x[:3] for x in months]
-separators = ".,()[]" # handling - and / separately
+separators = ".,;" # handling - and / separately
+brackets = "()[]"
 number_ends = ["th", "st", "nd", "rd"]
 
 _time_regex = re.compile("((?:[0-9])?[0-9])[:.]([0-9]{2})([ap]m)?")
@@ -205,6 +206,8 @@ def parse_dates(string, past_reference) -> list[Date | DateTimeRange]:
     # Split the string using the separator characters
     for separator in separators:
         adapted_string = adapted_string.replace(separator, " ")
+    for bracket in brackets:
+        adapted_string = adapted_string.replace(bracket, " bracket ")        
     parts = adapted_string.split(" ")
     # Remove empty parts
     parts = [x for x in parts if len(x)]
